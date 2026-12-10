@@ -1,6 +1,6 @@
 {
   "name": "@adminforth/foreign-inline-show",
-  "version": "1.0.27",
+  "version": "0.0.0-semantic-release",
   "description": "AdminForth plugin for adding show of parent item to the child items show page",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
