@@ -47,7 +47,7 @@ const parentResourceRefColumn = computed(() => {
 
   return props.resource.columns.find(c =>
     c.foreignResource?.polymorphicResources
-      ? c.foreignResource.polymorphicResources.some(pr => pr.resourceId === listResource.value.resourceId)
+      ? c.foreignResource.polymorphicResources.some(pr => pr.resourceId === listResource.value.resourceId && !c.foreignResource.polymorphicResources.some(o => o.resourceId !== pr.resourceId && o.whenValue === props.record[c.foreignResource.polymorphicOn]))
       : c.foreignResource?.resourceId === listResource.value.resourceId
   );
 });
@@ -112,7 +112,7 @@ async function getParentRecord() {
 const filteredColumns = computed(() => {
   return listResource.value?.columns?.filter(col => {
     const isInjectedField =
-      col.virtual && col.name?.startsWith('foreignInlineList_');
+      col.virtual && /^foreignInline(List|Show)_/.test(col.name);
 
     return col.showIn?.show && !isInjectedField;
   }) || [];
